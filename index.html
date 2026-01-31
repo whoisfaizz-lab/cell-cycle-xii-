@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nishan Batch XII - Biology Worksheet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #0891b2; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0e7490; }
+
+        .option-radio:checked + label {
+            background-color: #cffafe;
+            border-color: #0891b2;
+            color: #155e75;
+            font-weight: 600;
+        }
+        .correct-answer { background-color: #dcfce7 !important; border-color: #16a34a !important; color: #166534 !important; }
+        .wrong-answer { background-color: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
+        .slo-tag { font-size: 0.65rem; background: #ecfeff; color: #0891b2; padding: 2px 8px; border-radius: 99px; font-weight: 600; letter-spacing: 0.5px; border: 1px solid #cffafe; }
+        
+        .brand-gradient {
+            background: linear-gradient(135deg, #0e7490 0%, #06b6d4 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Brand Header -->
+    <header class="brand-gradient text-white shadow-xl sticky top-0 z-50 border-b-4 border-cyan-700">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="hidden md:flex bg-white/10 p-2 rounded-lg backdrop-blur-sm border border-white/20">
+                    <i class="fas fa-dna text-2xl text-yellow-300"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-2xl font-extrabold tracking-tight uppercase leading-none">
+                        NISHAN <span class="text-yellow-300">BATCH XII</span>
+                    </h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="bg-cyan-800/40 text-cyan-50 text-xs px-2 py-0.5 rounded border border-cyan-400/30 uppercase tracking-wide">Biology</span>
+                        <span class="text-xs text-cyan-100 hidden sm:inline">• Cell Cycle (Ch 21)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-lg font-bold shadow-sm flex items-center gap-2 text-sm md:text-base">
+                <i class="far fa-clock text-yellow-300"></i> <span id="timer">45:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 max-w-4xl">
+        
+        <!-- Registration Form -->
+        <div id="registration-panel" class="bg-white rounded-2xl shadow-xl p-8 mb-8 border-t-8 border-cyan-700 relative overflow-hidden">
+            <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-cyan-50 rounded-full blur-2xl opacity-50"></div>
+            
+            <h2 class="text-3xl font-bold mb-2 text-cyan-900">Student Registration</h2>
+            <p class="mb-8 text-gray-500 font-medium">Enter your details to begin the Biology assessment.</p>
+            
+            <div class="space-y-5">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Full Name</label>
+                    <div class="relative">
+                        <i class="fas fa-user absolute left-4 top-3.5 text-gray-400"></i>
+                        <input type="text" id="studentName" class="w-full pl-10 pr-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:bg-white focus:border-cyan-600 focus:ring-0 focus:outline-none transition font-medium" placeholder="Enter your full name">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Email Address</label>
+                    <div class="relative">
+                        <i class="fas fa-envelope absolute left-4 top-3.5 text-gray-400"></i>
+                        <input type="email" id="studentEmail" class="w-full pl-10 pr-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:bg-white focus:border-cyan-600 focus:ring-0 focus:outline-none transition font-medium" placeholder="student@example.com">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">WhatsApp Number</label>
+                    <div class="relative">
+                        <i class="fab fa-whatsapp absolute left-4 top-3.5 text-gray-400"></i>
+                        <input type="tel" id="studentPhone" pattern="[0-9]*" class="w-full pl-10 pr-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:bg-white focus:border-cyan-600 focus:ring-0 focus:outline-none transition font-medium" placeholder="03xxxxxxxxx">
+                    </div>
+                </div>
+                <button onclick="startTest()" class="mt-6 w-full brand-gradient hover:opacity-90 text-white font-bold py-4 rounded-xl transition duration-200 shadow-lg transform active:scale-[0.99] flex justify-center items-center gap-3 text-lg">
+                    <span>Start Biology Test</span> <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Panel (Hidden initially) -->
+        <div id="quiz-panel" class="hidden">
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6 sticky top-20 z-40 shadow-sm border border-gray-300">
+                <div id="progress-bar" class="bg-cyan-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div id="questions-container" class="space-y-6">
+                <!-- Questions injected here -->
+            </div>
+
+            <div class="mt-10 pb-12">
+                <button onclick="submitQuiz()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-5 rounded-xl transition duration-200 shadow-xl text-xl flex justify-center items-center gap-3 border-b-4 border-green-800 active:border-b-0 active:translate-y-1">
+                    <i class="fab fa-whatsapp text-2xl"></i> Submit & Send Results
+                </button>
+                <p class="text-center text-gray-400 text-sm mt-4">Results will be sent to 0310-8447871</p>
+            </div>
+        </div>
+
+        <!-- Result Modal -->
+        <div id="result-modal" class="hidden fixed inset-0 bg-cyan-900/90 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 text-center animate-fade-in-up border-4 border-white relative">
+                <div class="w-20 h-20 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
+                    <i class="fas fa-trophy text-4xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800 mb-1">Worksheet Complete!</h2>
+                <p class="text-cyan-600 font-medium mb-8">Nishan Batch XII</p>
+                
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-cyan-50 p-4 rounded-xl border border-cyan-100">
+                        <p class="text-xs text-cyan-500 uppercase font-bold tracking-wider">Score</p>
+                        <p id="score-display" class="text-3xl font-black text-cyan-900">0</p>
+                    </div>
+                    <div class="bg-cyan-50 p-4 rounded-xl border border-cyan-100">
+                        <p class="text-xs text-cyan-500 uppercase font-bold tracking-wider">Percentage</p>
+                        <p id="percent-display" class="text-3xl font-black text-cyan-900">0%</p>
+                    </div>
+                </div>
+
+                <button id="whatsapp-btn" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl transition duration-200 flex items-center justify-center gap-2 shadow-lg text-lg mb-4">
+                    <i class="fab fa-whatsapp"></i> Send to Instructor
+                </button>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 text-sm font-medium underline">Close Window</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center border-t border-slate-800">
+        <p class="font-bold text-slate-200">NISHAN BATCH XII</p>
+        <p class="text-sm mt-1">Biology • Cell Cycle • Chapter 21</p>
+        <p class="text-xs mt-4 text-slate-600">© 2026 Examify Education</p>
+    </footer>
+
+    <script>
+        // --- Configuration ---
+        const INSTRUCTOR_PHONE = "923108447871"; 
+
+        // --- MCQs Data (Biology SLO 21.1 - 21.4) ---
+        const mcqs = [
+            // 21.1 Phases of Cell Cycle
+            { q: "The sequence of changes involving period of growth, replication of DNA and cell division is called:", options: ["Cell death", "Cell Cycle", "Metastasis", "Karyokinesis"], answer: 1, tag: "21.1.1 Definition" },
+            { q: "Interphase is also known as:", options: ["Resting phase", "Dividing phase", "M-phase", "Apoptotic phase"], answer: 0, tag: "21.1.2 Interphase" },
+            { q: "DNA replication takes place during which sub-stage of Interphase?", options: ["G1 Phase", "S Phase", "G2 Phase", "G0 Phase"], answer: 1, tag: "21.1.3 Stages" },
+            { q: "Cells that enter the G0 phase remain in a state of:", options: ["Rapid division", "Quiescence (Dormancy)", "Apoptosis", "Necrosis"], answer: 1, tag: "21.1.3 Stages" },
+            { q: "The synthesis of tubulin proteins for spindle formation occurs in:", options: ["G1 Phase", "S Phase", "G2 Phase", "M Phase"], answer: 2, tag: "21.1.3 Stages" },
+            { q: "Programmed cell death which is beneficial to the organism is called:", options: ["Necrosis", "Apoptosis", "Amitosis", "Metastasis"], answer: 1, tag: "21.1.4 Cell Death" },
+            { q: "Accidental cell death caused by injury or toxins is known as:", options: ["Apoptosis", "Necrosis", "Mitosis", "Meiosis"], answer: 1, tag: "21.1.4 Cell Death" },
+            { q: "Division of the nucleus is called:", options: ["Cytokinesis", "Karyokinesis", "Interphase", "Synapsis"], answer: 1, tag: "21.1.5 Karyokinesis" },
+            { q: "In plant cells, cytokinesis occurs via the formation of:", options: ["Cleavage furrow", "Phragmoplast", "Contractile ring", "Centrioles"], answer: 1, tag: "21.1.5 Cytokinesis" },
+
+            // 21.2 Mitosis
+            { q: "Mitosis ensures that the daughter cells have:", options: ["Half the number of chromosomes", "Same number of chromosomes as parent", "Double the number of chromosomes", "Random number of chromosomes"], answer: 1, tag: "21.2.1 Mitosis" },
+            { q: "The longest phase of mitosis is:", options: ["Prophase", "Metaphase", "Anaphase", "Telophase"], answer: 0, tag: "21.2.2 Stages" },
+            { q: "Chromosomes align themselves at the equator of the cell during:", options: ["Prophase", "Metaphase", "Anaphase", "Telophase"], answer: 1, tag: "21.2.2 Stages" },
+            { q: "Separation of sister chromatids occurs during:", options: ["Metaphase", "Anaphase", "Telophase", "Prophase"], answer: 1, tag: "21.2.2 Stages" },
+            { q: "Reappearance of nucleolus and nuclear membrane occurs in:", options: ["Prophase", "Anaphase", "Telophase", "Metaphase"], answer: 2, tag: "21.2.2 Stages" },
+            { q: "Uncontrolled and rapid division of cells results in:", options: ["Regeneration", "Growth", "Cancer (Tumor)", "Apoptosis"], answer: 2, tag: "21.2.4 Cancer" },
+            { q: "The spread of cancer cells from their original site to other parts of the body is called:", options: ["Benign growth", "Metastasis", "Malignancy", "Angiogenesis"], answer: 1, tag: "21.2.4 Cancer" },
+            { q: "Mitosis is significant for:", options: ["Production of gametes", "Genetic variation", "Growth and Repair", "Reducing chromosome number"], answer: 2, tag: "21.2.3 Significance" },
+
+            // 21.3 Meiosis
+            { q: "Meiosis occurs in:", options: ["Somatic cells", "Germ cells", "Root tips", "Skin cells"], answer: 1, tag: "21.3.1 Definition" },
+            { q: "Pairing of homologous chromosomes (Synapsis) occurs during:", options: ["Leptotene", "Zygotene", "Pachytene", "Diplotene"], answer: 1, tag: "21.3.2 Stages" },
+            { q: "Crossing over, which leads to genetic recombination, takes place in:", options: ["Zygotene", "Pachytene", "Diplotene", "Diakinesis"], answer: 1, tag: "21.3.2 Stages" },
+            { q: "The points of attachment between homologous chromosomes where crossing over occurs are called:", options: ["Centromeres", "Chiasmata", "Kinetochores", "Spindle fibers"], answer: 1, tag: "21.3.2 Stages" },
+            { q: "In Anaphase I of meiosis:", options: ["Sister chromatids separate", "Homologous chromosomes separate", "Centromeres split", "Nuclear membrane reforms"], answer: 1, tag: "21.3.2 Stages" },
+            { q: "Meiosis is essential for:", options: ["Maintaining constant chromosome number across generations", "Asexual reproduction", "Tissue repair", "Cloning"], answer: 0, tag: "21.3.3 Significance" },
+            { q: "The reduction of chromosome number to half occurs during:", options: ["Mitosis", "Meiosis I", "Meiosis II", "Interphase"], answer: 1, tag: "21.3.2 Stages" },
+
+            // 21.4 Meiotic Errors (Non-disjunction)
+            { q: "Failure of chromosomes to separate properly during anaphase is called:", options: ["Disjunction", "Non-disjunction", "Translocation", "Inversion"], answer: 1, tag: "21.4.1 Errors" },
+            { q: "Down's syndrome is characterized by:", options: ["Trisomy 21", "Monosomy X", "Trisomy 18", "XXY Genotype"], answer: 0, tag: "21.4.2 Syndromes" },
+            { q: "An individual with Klinefelter’s syndrome has the genotype:", options: ["XO", "XXY", "XYY", "XXX"], answer: 1, tag: "21.4.2 Syndromes" },
+            { q: "Turner’s syndrome is an example of:", options: ["Autosomal non-disjunction", "Sex-chromosomal monosomy", "Trisomy 21", "Polyploidy"], answer: 1, tag: "21.4.2 Syndromes" },
+            { q: "Which of the following is a symptom of Down's syndrome?", options: ["Webbed neck", "Broad face and slant eyes", "Gynecomastia", "Tall stature"], answer: 1, tag: "21.4.2 Syndromes" },
+            { q: "Klinefelter's syndrome occurs in:", options: ["Females only", "Males only", "Both males and females", "Plants only"], answer: 1, tag: "21.4.2 Syndromes" },
+            { q: "Individuals with Turner's syndrome (XO) are:", options: ["Phenotypically male", "Phenotypically female", "Hermaphrodites", "Fertile"], answer: 1, tag: "21.4.2 Syndromes" },
+            
+            // Mixed/Conceptual
+            { q: "The primary difference between Anaphase of Mitosis and Anaphase I of Meiosis is:", options: ["Spindle formation", "Separation of Chromatids vs Homologues", "Movement to poles", "Shortening of microtubules"], answer: 1, tag: "Comparison" },
+            { q: "Which phase is the 'resting phase' where the cell prepares for division but does not divide?", options: ["M Phase", "Interphase", "Cytokinesis", "Anaphase"], answer: 1, tag: "21.1.2 Interphase" },
+            { q: "Amitosis is a type of cell division found in:", options: ["Humans", "Bacteria/Lower organisms", "Plants", "Birds"], answer: 1, tag: "21.1.4 Amitosis" },
+            { q: "In the G1 phase, the cell:", options: ["Replicates DNA", "Synthesizes proteins and grows", "Divides", "Rests permanently"], answer: 1, tag: "21.1.3 Stages" }
+        ];
+
+        let timerInterval;
+        let timeLeft = 2700; // 45 minutes in seconds
+
+        // --- Functions ---
+
+        function startTest() {
+            const name = document.getElementById('studentName').value;
+            const phone = document.getElementById('studentPhone').value;
+
+            if (!name || !phone) {
+                alert("Please enter your Name and WhatsApp Number to continue.");
+                return;
+            }
+
+            document.getElementById('registration-panel').classList.add('hidden');
+            document.getElementById('quiz-panel').classList.remove('hidden');
+            
+            renderQuestions();
+            startTimer();
+            window.scrollTo(0, 0);
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = mcqs.map((item, index) => `
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 relative hover:shadow-md transition">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="slo-tag">${item.tag}</span>
+                        <span class="text-cyan-100 font-black text-3xl select-none absolute top-4 right-4">#${index + 1}</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-5 text-gray-800 pr-10">${item.q}</h3>
+                    <div class="space-y-3">
+                        ${item.options.map((opt, i) => `
+                            <div class="relative">
+                                <input type="radio" name="q${index}" id="q${index}_opt${i}" value="${i}" class="hidden option-radio" onchange="updateProgress()">
+                                <label for="q${index}_opt${i}" class="block w-full p-4 pl-4 border-2 border-transparent bg-gray-50 rounded-xl cursor-pointer hover:bg-cyan-50 transition select-none text-gray-700 flex items-center">
+                                    <span class="flex items-center justify-center w-8 h-8 rounded-full bg-white text-gray-400 font-bold text-sm shadow-sm mr-3 border border-gray-100">${String.fromCharCode(65 + i)}</span> 
+                                    <span>${opt}</span>
+                                </label>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function updateProgress() {
+            const total = mcqs.length;
+            const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+            const percent = (answered / total) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+
+        function startTimer() {
+            const timerDisplay = document.getElementById('timer');
+            timerInterval = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitQuiz();
+                    return;
+                }
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerDisplay.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                
+                if (timeLeft < 300) { 
+                    timerDisplay.parentElement.classList.replace('text-white', 'text-red-100');
+                    timerDisplay.parentElement.classList.replace('border-white/20', 'border-red-500');
+                    timerDisplay.parentElement.classList.add('bg-red-600/50');
+                }
+            }, 1000);
+        }
+
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+
+            mcqs.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const questionDiv = document.querySelector(`input[name="q${index}"]`).closest('.bg-white');
+                const labels = questionDiv.querySelectorAll('label');
+                
+                // Highlight correct answer
+                const correctLabel = labels[item.answer];
+                correctLabel.classList.add('correct-answer');
+                correctLabel.classList.remove('bg-gray-50', 'border-transparent');
+                
+                // Add icon if not already there
+                if (!correctLabel.querySelector('.fa-check')) {
+                    correctLabel.innerHTML += ` <i class="fas fa-check ml-auto text-green-600"></i>`;
+                }
+
+                if (selected) {
+                    if (parseInt(selected.value) === item.answer) {
+                        score++;
+                    } else {
+                        const wrongLabel = labels[parseInt(selected.value)];
+                        wrongLabel.classList.add('wrong-answer');
+                        wrongLabel.classList.remove('bg-gray-50', 'border-transparent');
+                        wrongLabel.innerHTML += ` <i class="fas fa-times ml-auto text-red-600"></i>`;
+                    }
+                }
+            });
+
+            // Disable all inputs
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.disabled = true);
+
+            const percentage = ((score / mcqs.length) * 100).toFixed(1);
+            
+            // Scroll to top to show results
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            showResultModal(score, percentage);
+        }
+
+        function showResultModal(score, percentage) {
+            document.getElementById('score-display').innerText = `${score} / 35`;
+            document.getElementById('percent-display').innerText = `${percentage}%`;
+            document.getElementById('result-modal').classList.remove('hidden');
+
+            const name = document.getElementById('studentName').value;
+            const phone = document.getElementById('studentPhone').value;
+            const email = document.getElementById('studentEmail').value || "N/A";
+            
+            // Format for WhatsApp
+            const message = `*NISHAN BATCH XII*\n*Biology Assessment Submission*\n\n*Topic:* Cell Cycle (Ch 21)\n*Student Name:* ${name}\n*Phone:* ${phone}\n*Email:* ${email}\n----------------------------------\n*OBTAINED MARKS:* ${score} / 35\n*PERCENTAGE:* ${percentage}%\n----------------------------------\n*Date:* ${new Date().toLocaleDateString()}\n\n_Auto-generated via Web_`;
+            
+            const waLink = `https://wa.me/${INSTRUCTOR_PHONE}?text=${encodeURIComponent(message)}`;
+            
+            const btn = document.getElementById('whatsapp-btn');
+            btn.onclick = () => window.open(waLink, '_blank');
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').classList.add('hidden');
+        }
+
+    </script>
+</body>
+</html>
